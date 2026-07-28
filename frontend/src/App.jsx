@@ -7,10 +7,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 // Pages
 import Login from './pages/Login';
 import Register from './pages/Register';
-import AdminDashboard from './pages/AdminDashboard';
-import EmployeeDashboard from './pages/EmployeeDashboard';
-import CustomerDashboard from './pages/CustomerDashboard';
-import SupplierDashboard from './pages/SupplierDashboard';
+import Dashboard from './pages/Dashboard';
 import Unauthorized from './pages/Unauthorized';
 
 const App = () => {
@@ -28,20 +25,8 @@ const App = () => {
                             <Route path="/unauthorized" element={<Unauthorized />} />
 
                             {/* Protected Routes by Role */}
-                            <Route element={<ProtectedRoute allowedRoles={['ROLE_ADMIN']} />}>
-                                <Route path="/admin" element={<AdminDashboard />} />
-                            </Route>
-
-                            <Route element={<ProtectedRoute allowedRoles={['ROLE_EMPLOYEE']} />}>
-                                <Route path="/employee" element={<EmployeeDashboard />} />
-                            </Route>
-
-                            <Route element={<ProtectedRoute allowedRoles={['ROLE_CUSTOMER']} />}>
-                                <Route path="/customer" element={<CustomerDashboard />} />
-                            </Route>
-
-                            <Route element={<ProtectedRoute allowedRoles={['ROLE_SUPPLIER']} />}>
-                                <Route path="/supplier" element={<SupplierDashboard />} />
+                            <Route element={<ProtectedRoute />}>
+                                <Route path="/dashboard" element={<Dashboard />} />
                             </Route>
                         </Routes>
                     </main>

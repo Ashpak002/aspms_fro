@@ -1,5 +1,6 @@
 import React, { createContext, useState, useEffect } from 'react';
 import api from '../api/axiosConfig';
+import { jwtDecode } from 'jwt-decode';
 
 export const AuthContext = createContext();
 
@@ -21,11 +22,12 @@ export const AuthProvider = ({ children }) => {
             const response = await api.post('/api/auth/login', { usernameOrEmail, password });
             if (response.data.success) {
                 const data = response.data.data;
+                const decodedToken = jwtDecode(data.accessToken);
                 const userInfo = {
-                    userId: data.userId,
-                    username: data.username,
-                    email: data.email,
-                    roles: data.roles
+                    userId: decodedToken.userId,
+                    username: decodedToken.sub,
+                    email: decodedToken.email,
+                    roles: decodedToken.roles || []
                 };
                 localStorage.setItem('accessToken', data.accessToken);
                 localStorage.setItem('refreshToken', data.refreshToken);
@@ -42,18 +44,7 @@ export const AuthProvider = ({ children }) => {
         try {
             const response = await api.post('/api/auth/register', userData);
             if (response.data.success) {
-                const data = response.data.data;
-                const userInfo = {
-                    userId: data.userId,
-                    username: data.username,
-                    email: data.email,
-                    roles: data.roles
-                };
-                localStorage.setItem('accessToken', data.accessToken);
-                localStorage.setItem('refreshToken', data.refreshToken);
-                localStorage.setItem('user', JSON.stringify(userInfo));
-                setUser(userInfo);
-                return { success: true };
+                return { success: true, message: response.data.message || 'Registration successful' };
             }
         } catch (error) {
             return { success: false, message: error.response?.data?.message || 'Registration failed' };

@@ -26,11 +26,7 @@ const Register = () => {
     }, [user, navigate]);
 
     const redirectToDashboard = (roles) => {
-        if (roles.includes('ROLE_ADMIN')) navigate('/admin');
-        else if (roles.includes('ROLE_EMPLOYEE')) navigate('/employee');
-        else if (roles.includes('ROLE_CUSTOMER')) navigate('/customer');
-        else if (roles.includes('ROLE_SUPPLIER')) navigate('/supplier');
-        else navigate('/');
+        navigate('/dashboard');
     };
 
     const handleChange = (e) => {
@@ -52,6 +48,9 @@ const Register = () => {
             } else {
                 setError(result.message);
             }
+        } else {
+            alert(result.message || 'Registration successful. Please log in.');
+            navigate('/login');
         }
         setIsLoading(false);
     };
